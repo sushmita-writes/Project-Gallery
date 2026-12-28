@@ -1,17 +1,12 @@
 import { useState } from 'react';
 import { CircleChevronLeft, CircleChevronRight, Heart } from 'lucide-react';
-import I1 from '../assets/images/i1.jpg';
-import I2 from '../assets/images/i2.jpg';
-import I3 from '../assets/images/i3.jpg';
-import I4 from '../assets/images/i4.jpg';
-import I5 from '../assets/images/i5.jpg';
 
 const banners = [
-    { image: I1, alt: "slide 1", excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", author: "Person 1" },
-    { image: I2, alt: "slide 2", excerpt: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", author: "Person 2" },
-    { image: I3, alt: "slide 3", excerpt: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.", author: "Person 3" },
-    { image: I4, alt: "slide 4", excerpt: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.", author: "Person 4"},
-    { image: I5, alt: "slide 5", excerpt: "Excepteur sint occaecat cupidatat non proident, sunt in culpa.", author: "Person 5" },
+    { image: "/images/i1.jpg", alt: "slide 1", excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.", author: "Person 1" },
+    { image: "/images/i2.jpg", alt: "slide 2", excerpt: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", author: "Person 2" },
+    { image: "/images/i3.jpg", alt: "slide 3", excerpt: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.", author: "Person 3" },
+    { image: "/images/i4.jpg", alt: "slide 4", excerpt: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.", author: "Person 4"},
+    { image: "/images/i5.jpg", alt: "slide 5", excerpt: "Excepteur sint occaecat cupidatat non proident, sunt in culpa.", author: "Person 5" },
 ];
 
 function Banner() {

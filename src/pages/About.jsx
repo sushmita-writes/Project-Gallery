@@ -1,8 +1,6 @@
-
 import { Palette, ShoppingBag, Heart, Sparkles } from "lucide-react";
-import artabout from "../assets/images/artabout.jpeg";
 
-function About() {
+function About() {    
   return (
     <div className="text-pink-800" class="page">
       <section className="bg-pink-100 p-5 sm:p-8 md:p-12 rounded-2xl mt-8 sm:mt-12 md:mt-16">
@@ -22,7 +20,7 @@ function About() {
           <div className="grid md:grid-cols-2 gap-5 sm:gap-10 md:gap-15 items-center">
 
             <img
-              src={artabout}
+              src="/images/artabout.jpeg"
               alt="Art Gallery"
               className="w-full h-64 md:h-80 object-fill rounded-2xl"
             />

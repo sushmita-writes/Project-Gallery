@@ -1,4 +1,3 @@
-import { Music2 } from "lucide-react";
 import { FaInstagram, FaTiktok, FaFacebook } from "react-icons/fa";
 
 function Footer() {

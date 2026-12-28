@@ -2,6 +2,14 @@ import { ArrowRight } from "lucide-react";
 import ProductCard from "./ProductCard"
 
 function Category({ category, list }) {
+    const shown = list
+    .map((p) => ({
+      ...p,
+      name: p.name,
+      image: p.image_url,
+      price: Number(p.price).toLocaleString("en-IN"),
+    }));
+
   return (
     <div className="my-5">
 
@@ -14,7 +22,7 @@ function Category({ category, list }) {
       </div>
 
       <div className="flex gap-3 sm:gap-5 flex-nowrap overflow-x-auto">
-        {list.map((art) => (
+        {shown.map((art) => (
           <ProductCard key={art.id} art={art} />
         ))}
       </div>
