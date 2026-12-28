@@ -13,7 +13,9 @@ function NavBar() {
                 <div className="flex gap-2">
                     <Search className="nav-icon "/>
                     <ShoppingCart className="nav-icon "/>
-                    <User className="nav-icon "/>   
+                    <NavLink to="/login">
+                    <User className="nav-icon "/> 
+                    </NavLink>  
                 </div>
             </div>
             
