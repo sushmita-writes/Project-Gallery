@@ -1,13 +1,17 @@
-import { categories } from "../data/categories";
+export const productLoader = async ({ params }) => {
+    const res = await fetch(`/api/products/${params.id}`);
+    if (res.status === 404 || res.status === 422) return null;
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-export const productLoader = async ({params}) => {
-    const category = categories.find((c) =>
-        c.products.some((p) => p.id === Number(params.id))
-    );
-    if (!category) {
-        return null;
-    }
+    const p = await res.json();
 
-    const product = category.products.find((p) => p.id === Number(params.id));
-    return { product, categoryName: category.name};
-}
+    return {
+        product: {
+            ...p,
+            name: p.name,
+            image: p.image_url,
+            price: Number(p.price).toLocaleString("en-IN"),
+        },
+        categoryName: p.category?.name,
+    };
+};

@@ -11,23 +11,23 @@ function ProductDetail() {
     return (
         <main class="page">
             <div className="flex flex-col gap-4 text-pink-800">
-                <div className="underline text-left text-lg" >
+                <div className="underline text-left text-lg sm:text-xl md:text-3xl lg:text-4xl" >
                     <Link to="/all-products">All Products</Link>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4 sm:gap-7 md:gap-10">
                     <img src={product.image} alt={product.name} className="rounded-lg"></img>                        
-                    <div className="text-left flex flex-col justify-between gap-5">
+                    <div className="text-left flex flex-col gap-5">
                         <div>
                             <div className="flex justify-between">
-                                <h3 className="font-extrabold text-2xl">{product.name}</h3>
-                                <span className=" bg-pink-900 text-pink-100 px-2 py-1 rounded-lg">{categoryName}</span>
+                                <h3 className="font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-5xl">{product.name}</h3>
+                                <span className="font-bold bg-pink-900 text-pink-100 px-2 py-1 rounded-lg text-lg md:text-xl">{categoryName}</span>
                             </div>
                             
-                            <h3 className="font-bold text-xl">by {product.artist}</h3>       
-                            <h4>License message</h4>
+                            <h3 className="font-bold text-xl md:text-2xl lg:text-3xl">by {product.artist}</h3>       
+                            <h4 className="text-lg md:text-xl lg:text-2xl bg-pink-100 p-2 rounded-lg my-3">License message</h4>
                         </div>
                         <div>
-                            <div className="flex justify-between">
+                            <div className="flex justify-between text-lg lg:text-2xl">
                                 <h4>Rs. {product.price}</h4>
                                 <div className="flex justify-left">
                                     <p className="pr-4">Quantity:</p>
@@ -38,14 +38,15 @@ function ProductDetail() {
                             </div>
                             <CartButton />
                         </div>
+                        <div className="text-left flex flex-col gap-2 bg-pink-100 p-4 rounded-lg my-4">
+                            <h3 className="font-bold text-xl md:text-2xl lg:text-3xl">Description</h3>
+                            <p className="text-base md:text-lg lg:text-2xl">{product.description}</p>
+                        </div>
                     </div>
                 </div>
-                <div>
-                    <h3>Description</h3>
-                    <p>here goes description</p>
-                </div>
+                
             </div>
-            <section>
+            <section className="my-10">
                 related products section here
             </section>
         </main>

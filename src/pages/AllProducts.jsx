@@ -1,57 +1,67 @@
-import { categories } from "../data/categories";  
+import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
-import { useState  } from "react";
+
+const FILTERS = [
+  { label: "No Filter", test: () => true },
+  { label: "< Rs. 10,000", test: (p) => p < 10000 },
+  { label: "Rs. 10,000 - 50,000", test: (p) => p >= 10000 && p <= 50000 },
+  { label: "> Rs. 50,000", test: (p) => p > 50000 },
+];
 
 function AllProducts() {
+  const [products, setProducts] = useState([]);
   const [showOptions, setShowOptions] = useState(false);
   const [filter, setFilter] = useState(0);
 
-  const allProducts = categories
-    .flatMap((category) => category.products)
-    .sort((p1, p2) => p1.name.localeCompare(p2.name))
-    .filter((product) => {
-      const price = parseInt(product.price.replace(/,/g, ""), 10);
-      if (filter == 1) return price < 10000;
-      if (filter == 2) return (price < 50000 && price > 10000);
-      if (filter == 3) return price > 50000;
-      return true;
-    });
+  useEffect(() => {
+    fetch("/api/products")
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(setProducts)
+      .catch(console.error);
+  }, []);
+
+  const shown = products
+    .filter((p) => FILTERS[filter].test(Number(p.price)))
+    .map((p) => ({
+      ...p,
+      name: p.name,
+      image: p.image_url,
+      price: Number(p.price).toLocaleString("en-IN"),
+    }));
 
   return (
-    <section class="page">
+    <section className="page">
       <div className="flex justify-between pb-4 pt-2 px-3 items-center">
-        <h2 className="!text-pink-800">{allProducts.length} Art Prints</h2>
-        <button onClick={() => setShowOptions(!showOptions)}
-        className="relative bg-pink-800 text-pink-100 text-sm sm:text-xl md:text-2xl rounded-lg py-2 px-3">
-        {filter == 0 && "Filter by Price"}
-        {filter == 1 && "< Rs. 10,000"}
-        {filter == 2 && "< Rs. 50,000"}
-        {filter == 3 && "> Rs. 50,000"}
-        {showOptions && (
-          <div className="absolute top-full right-0 bg-pink-800 text-pink-100 rounded-lg mt-1">
-            <button className={`w-full pt-2 pb-1 border-b-pink-100 rounded-t-lg ${filter == 1 ? 'bg-pink-100 text-pink-800' : ''}`}
-              onClick={() => setFilter(1)}>
-              &lt; Rs. 10,000 
-            </button>
-            <button className={`w-full py-1 border-b-pink-100 ${filter == 2 ? 'bg-pink-100 text-pink-800' : ''}`}
-              onClick={() => setFilter(2)}>
-              &lt; Rs. 50,000 
-            </button>
-            <button className={`w-full py-1 border-b-pink-100 ${filter == 3 ? 'bg-pink-100 text-pink-800' : ''}`}
-              onClick={() => setFilter(3)}>
-              &lt; Rs. 50,000 
-            </button>
-            <button className={`w-full pt-1 pb-2 rounded-b-lg ${filter == 0 ? 'bg-pink-100 text-pink-800' : ''}`}
-              onClick={() => setFilter(0)}>
-              No Filter
-            </button>
-          </div>
-        )}
-      </button>
+        <h2 className="!text-pink-800">{shown.length} Art Prints</h2>
+        <div className="relative">
+          <button
+            onClick={() => setShowOptions(!showOptions)}
+            className="bg-pink-800 text-pink-100 text-sm sm:text-xl md:text-2xl rounded-lg py-2 px-3">
+            {filter === 0 ? "Filter by Price" : FILTERS[filter].label}
+          </button>
+          {showOptions && (
+            <div className="absolute z-10 top-full right-0 w-max min-w-full bg-pink-800 text-pink-100 rounded-lg mt-1">
+              {FILTERS.map((option, i) => (
+                <button
+                  key={option.label}
+                  className={`block w-full px-3 py-1 rounded-lg ${filter === i ? "bg-pink-100 text-pink-800" : ""}`}
+                  onClick={() => {
+                    setFilter(i);
+                    setShowOptions(false);
+                  }}>
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="px-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-3 md:gap-y-5">
-        {allProducts.map((art) => (
+        {shown.map((art) => (
           <ProductCard key={art.id} art={art} cardWidthForFlex="" />
         ))}
       </div>
