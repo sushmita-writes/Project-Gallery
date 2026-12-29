@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { payWithEsewa } from "../data/payWithEsewa";
 import { Link } from "react-router-dom";
 import {
     ShoppingBag,
@@ -199,11 +200,11 @@ function Cart() {
                                 <div className="flex-1 flex flex-col justify-between">
 
                                     <div>
-                                        <h2 className="text-xl font-bold text-pink-950">
+                                        <h3 className="text-xl font-extrabold text-pink-800">
                                             {item.product.name}
-                                        </h2>
+                                        </h3>
 
-                                        <p className="text-gray-500 mt-1">
+                                        <p className="text-pink-700 mt-1">
                                             By {item.product.artist}
                                         </p>
 
@@ -243,7 +244,7 @@ function Cart() {
 
                                         <button
                                             onClick={() => removeItem(item.id)}
-                                            className="flex items-center gap-2 text-red-500 hover:text-red-700 text-sm font-medium"
+                                            className="flex items-center gap-2 text-red-600 hover:text-blue-700 text-sm font-medium"
                                         >
                                             <Trash2 size={17} />
                                             Remove
@@ -274,10 +275,6 @@ function Cart() {
                     <div className="lg:col-span-1">
                         <div className="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 sticky top-6">
 
-                            <h2 className="text-xl font-bold text-pink-950 mb-6">
-                                Order Summary
-                            </h2>
-
                             <div className="flex justify-between text-gray-600 mb-4">
                                 <span>Items ({cart.items.reduce((sum, item) => sum + item.quantity, 0)})</span>
                                 <span>Rs. {subtotal.toLocaleString("en-IN")}</span>
@@ -301,17 +298,11 @@ function Cart() {
                             </div>
 
                             <button
-                                disabled
-                                className="w-full bg-pink-900 text-white py-3 rounded-lg font-semibold opacity-60 cursor-not-allowed"
-                                title="Checkout is not implemented yet"
+                                onClick={() => payWithEsewa(cart.items).catch((e) => alert(e.message))}
+                                className="w-full bg-pink-900 text-white py-3 rounded-lg font-semibold"
                             >
                                 Proceed to Checkout
                             </button>
-
-                            <div className="flex items-center justify-center gap-2 text-gray-400 text-xs mt-5">
-                                <ShieldCheck size={17} />
-                                Secure shopping experience
-                            </div>
                         </div>
                     </div>
                 </div>
