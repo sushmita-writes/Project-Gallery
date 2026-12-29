@@ -1,5 +1,3 @@
-
-
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -151,21 +149,6 @@ function Cart() {
 
     return (
         <main className="min-h-screen bg-pink-50/50 py-10 px-4 sm:px-8">
-
-            {/* Page Heading */}
-            <div className="max-w-6xl mx-auto mb-8">
-                <p className="text-pink-700 text-sm font-semibold uppercase tracking-widest">
-                    Your Collection
-                </p>
-
-                <h1 className="text-3xl sm:text-4xl font-bold text-pink-950 mt-2">
-                    Shopping Cart
-                </h1>
-
-                <p className="text-gray-500 mt-2">
-                    Review your selected artworks before checkout.
-                </p>
-            </div>
 
             {cart.items.length === 0 ? (
 
