@@ -12,7 +12,7 @@ from app.database import Base, engine
 from app.models import Cart, CartItem
 from app.schemas import CartOut, CartItemCreate, CartItemUpdate
 
-from payments import router as payments_router
+from backend.app.payments import router as payments_router
 
 app = FastAPI()
 app.include_router(payments_router)

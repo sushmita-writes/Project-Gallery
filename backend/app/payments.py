@@ -7,6 +7,12 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Order, OrderItem, Product
 
+import json
+
+import httpx
+from fastapi.responses import RedirectResponse
+from sqlalchemy import select
+
 router = APIRouter(prefix="/api/payments/esewa")
 SECRET = os.environ["ESEWA_SECRET_KEY"]
 CODE = "EPAYTEST"
@@ -53,3 +59,39 @@ def checkout(cart: Cart, db: Session = Depends(get_db)):
             "signature": sign(message),
         },
     }
+
+@router.get("/success")
+def success(data: str, db: Session = Depends(get_db)):
+    try:
+        body = json.loads(base64.b64decode(data), parse_float=str)
+        fields = body["signed_field_names"].split(",")
+        message = ",".join(f"{f}={body[f]}" for f in fields)
+        valid = hmac.compare_digest(sign(message), body["signature"])
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise HTTPException(400, "Invalid payment data")
+    if not valid:
+        raise HTTPException(400, "Invalid signature")
+
+    order = db.scalar(select(Order).where(
+        Order.transaction_uuid == body.get("transaction_uuid")))
+    if not order:
+        raise HTTPException(404, "Order not found")
+
+    # ask eSewa directly, using the values we stored
+    try:
+        response = httpx.get(
+            "https://rc.esewa.com.np/api/epay/transaction/status/",
+            params={"product_code": CODE,
+                    "total_amount": str(order.total),
+                    "transaction_uuid": order.transaction_uuid},
+            timeout=10)
+        status = response.json().get("status")
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(502, "Could not reach eSewa to confirm payment")
+
+    if status != "COMPLETE":
+        return RedirectResponse("http://localhost:5173/payment/failure")
+
+    order.status = "PAID"
+    db.commit()
+    return RedirectResponse("http://localhost:5173/payment/success")
