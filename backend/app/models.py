@@ -1,6 +1,7 @@
 from decimal import Decimal
 from sqlalchemy import ForeignKey, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import UniqueConstraint
 
 from app.database import Base
 
@@ -33,4 +34,44 @@ class Product(Base):
 
     category_id: Mapped[int | None] = mapped_column(ForeignKey("categories.id"), index=True)
     category: Mapped["Category | None"] = relationship(back_populates="products")
+
+class Cart(Base):
+    __tablename__ = "carts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    guest_id: Mapped[str] = mapped_column(
+        String(36), unique=True, index=True
+    )
+
+    items: Mapped[list["CartItem"]] = relationship(
+        back_populates="cart",
+        cascade="all, delete-orphan"
+    )
+
+
+class CartItem(Base):
+    __tablename__ = "cart_items"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    cart_id: Mapped[int] = mapped_column(
+        ForeignKey("carts.id", ondelete="CASCADE")
+    )
+
+    product_id: Mapped[int] = mapped_column(
+        ForeignKey("products.id")
+    )
+
+    quantity: Mapped[int] = mapped_column(default=1)
+
+    cart: Mapped["Cart"] = relationship(back_populates="items")
+    product: Mapped["Product"] = relationship()
+
+    __table_args__ = (
+        UniqueConstraint(
+            "cart_id", "product_id",
+            name="unique_cart_product"
+        ),
+    )
+
 

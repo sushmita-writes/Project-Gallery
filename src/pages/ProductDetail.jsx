@@ -1,6 +1,6 @@
 import { useLoaderData, Link } from "react-router-dom";
 import NotFound from "./NotFound";
-import CartButton from "../components/CartButton";
+import { CartButton } from "./Cart";
 
 function ProductDetail() {
     const data = useLoaderData();
@@ -36,7 +36,7 @@ function ProductDetail() {
                                     <p className="w-4 sm:w-8 md-w-12 border-1 px-4"> - </p>
                                 </div>                               
                             </div>
-                            <CartButton />
+                        <CartButton product={product} />
                         </div>
                         <div className="text-left flex flex-col gap-2 bg-pink-100 p-4 rounded-lg my-4">
                             <h3 className="font-bold text-xl md:text-2xl lg:text-3xl">Description</h3>
